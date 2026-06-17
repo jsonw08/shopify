@@ -1,0 +1,56 @@
+{%- comment -%} Section 13 — Final CTA {%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product | default: settings.featured_product
+-%}
+<section class="section final">
+  <div class="wrap" data-reveal>
+    {%- if section.settings.urgency != blank -%}
+      <span class="urgency" style="margin-bottom:24px"><span class="pulse"></span> {{ section.settings.urgency }}</span>
+    {%- endif -%}
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.subheading }}</p>
+    {%- render 'pr-buy-button', product: product, label: section.settings.cta_label, class: 'btn btn-primary btn-lg', icon: 'arrow-right' -%}
+    <div class="badges">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'badge' -%}
+          <span class="badge-t" {{ block.shopify_attributes }}><i data-lucide="{{ block.settings.icon }}"></i> {{ block.settings.label }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Final CTA",
+  "settings": [
+    {"type": "product", "id": "product", "label": "Product"},
+    {"type": "text", "id": "urgency", "label": "Urgency strip", "default": "Selling fast — back in limited stock"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Ready For Clearer Looking Skin?"},
+    {"type": "text", "id": "subheading", "label": "Subheading", "default": "Join thousands of customers already using PatchRoll."},
+    {"type": "text", "id": "cta_label", "label": "CTA label", "default": "Shop Now"}
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Trust badge",
+      "settings": [
+        {"type": "text", "id": "icon", "label": "Lucide icon", "default": "badge-check"},
+        {"type": "text", "id": "label", "label": "Label", "default": "Dermatologist Tested"}
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Final CTA",
+      "blocks": [
+        {"type": "badge", "settings": {"icon": "badge-check", "label": "Dermatologist Tested"}},
+        {"type": "badge", "settings": {"icon": "lock", "label": "Secure Checkout"}},
+        {"type": "badge", "settings": {"icon": "truck", "label": "Free Shipping Today"}},
+        {"type": "badge", "settings": {"icon": "rotate-ccw", "label": "30-Day Guarantee"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

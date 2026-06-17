@@ -1,0 +1,12 @@
+{
+  "current": {
+    "discount_code": "GLOW15",
+    "discount_percent": 15
+  },
+  "presets": {
+    "PatchRoll": {
+      "discount_code": "GLOW15",
+      "discount_percent": 15
+    }
+  }
+}

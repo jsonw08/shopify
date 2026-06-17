@@ -1,0 +1,57 @@
+{%- comment -%} Section 11 — FAQ accordion {%- endcomment -%}
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow"><i data-lucide="help-circle"></i> {{ section.settings.eyebrow }}</span>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="wrap-narrow" data-faq style="display:flex;flex-direction:column;gap:14px" data-reveal>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'qa' -%}
+          <div class="faq-row" {{ block.shopify_attributes }} style="background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow var(--dur-base) var(--ease-out)">
+            <button class="faq-q" aria-expanded="false" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;background:transparent;border:none;text-align:left;font-family:var(--font-display);font-weight:600;font-size:1.1rem;color:var(--ink-900);cursor:pointer">
+              <span>{{ block.settings.question }}</span>
+              <span class="faq-plus" style="flex-shrink:0;width:32px;height:32px;border-radius:999px;background:var(--pink-100);color:var(--pink-600);display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;transition:transform var(--dur-base) var(--ease-spring),background var(--dur-base),color var(--dur-base)">+</span>
+            </button>
+            <div class="faq-a" style="display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-base) var(--ease-out)">
+              <div style="overflow:hidden"><div style="padding:0 26px 24px;color:var(--text-muted);line-height:var(--lh-relaxed)">{{ block.settings.answer }}</div></div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Questions"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked"}
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        {"type": "text", "id": "question", "label": "Question", "default": "How does hydrocolloid actually work?"},
+        {"type": "textarea", "id": "answer", "label": "Answer", "default": "Medical-grade hydrocolloid pulls fluid and impurities out of the blemish, then seals in moisture so skin heals faster."}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {"type": "qa", "settings": {"question": "How does hydrocolloid actually work?", "answer": "Medical-grade hydrocolloid pulls fluid and impurities out of the blemish, then seals in moisture so skin heals faster. By morning the spot is visibly flatter and calmer."}},
+        {"type": "qa", "settings": {"question": "How long should I wear a patch?", "answer": "Leave it on for 6–8 hours — overnight is ideal. Swap for a fresh piece once it turns opaque white, which means it has absorbed all it can."}},
+        {"type": "qa", "settings": {"question": "Is it suitable for sensitive skin?", "answer": "Yes. PatchRoll is latex-free, fragrance-free and dermatologist tested for daily use, even on reactive or sensitive skin."}},
+        {"type": "qa", "settings": {"question": "Can I wear makeup over it?", "answer": "Absolutely. Once applied it turns clear and sits flat against the skin, so you can layer foundation or concealer right on top."}},
+        {"type": "qa", "settings": {"question": "How many patches can one roll create?", "answer": "Hundreds. Because you cut only what each breakout needs, a single roll typically lasts most people three to four months."}},
+        {"type": "qa", "settings": {"question": "What if I don't love it?", "answer": "You're covered by our 30-day money-back guarantee. If PatchRoll isn't for you, reach out and we'll refund you in full — no questions asked."}}
+      ]
+    }
+  ]
+}
+{% endschema %}

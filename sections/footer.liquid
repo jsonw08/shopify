@@ -1,0 +1,81 @@
+{%- comment -%} Section 14 — Footer {%- endcomment -%}
+<footer class="footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <a class="brand" href="{{ routes.root_url }}">
+          <img src="{{ 'mark.svg' | asset_url }}" alt="" width="34" height="34">
+          <span class="word">Patch<b>Roll</b></span>
+        </a>
+        <p>{{ section.settings.tagline }}</p>
+        <div class="socials">
+          {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" aria-label="Instagram"><i data-lucide="instagram"></i></a>{%- endif -%}
+          {%- if section.settings.tiktok != blank -%}<a href="{{ section.settings.tiktok }}" aria-label="TikTok"><i data-lucide="music-2"></i></a>{%- endif -%}
+          {%- if section.settings.youtube != blank -%}<a href="{{ section.settings.youtube }}" aria-label="YouTube"><i data-lucide="youtube"></i></a>{%- endif -%}
+          {%- if section.settings.email != blank -%}<a href="mailto:{{ section.settings.email }}" aria-label="Email"><i data-lucide="mail"></i></a>{%- endif -%}
+        </div>
+      </div>
+      <div class="cols">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'menu_column' -%}
+            <div {{ block.shopify_attributes }}>
+              <h5>{{ block.settings.heading }}</h5>
+              <ul>
+                {%- assign links = block.settings.links | newline_to_br | split: '<br />' -%}
+                {%- for link in links -%}
+                  {%- assign parts = link | strip | split: '|' -%}
+                  {%- if parts.size > 0 and parts.first != blank -%}
+                    <li><a href="{{ parts[1] | default: '#' | strip }}">{{ parts[0] | strip }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+      <span style="display:flex;gap:18px">
+        <a href="{{ routes.root_url }}policies/privacy-policy" style="color:inherit">Privacy Policy</a>
+        <a href="{{ routes.root_url }}policies/terms-of-service" style="color:inherit">Terms</a>
+        <a href="#" style="color:inherit">Accessibility</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {"type": "textarea", "id": "tagline", "label": "Tagline", "default": "Custom hydrocolloid patches from one continuous roll. Clearer skin, less waste, more control."},
+    {"type": "header", "content": "Social"},
+    {"type": "url", "id": "instagram", "label": "Instagram URL"},
+    {"type": "url", "id": "tiktok", "label": "TikTok URL"},
+    {"type": "url", "id": "youtube", "label": "YouTube URL"},
+    {"type": "text", "id": "email", "label": "Contact email", "default": "hello@patchroll.example.com"}
+  ],
+  "blocks": [
+    {
+      "type": "menu_column",
+      "name": "Link column",
+      "settings": [
+        {"type": "text", "id": "heading", "label": "Heading", "default": "Shop"},
+        {"type": "textarea", "id": "links", "label": "Links", "info": "One per line as: Label | /url", "default": "The Roll | #buy\nBundles | #buy\nGift Sets | #buy\nSubscribe & Save | #buy"}
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {"type": "menu_column", "settings": {"heading": "Shop", "links": "The Roll | #buy\nBundles | #buy\nGift Sets | #buy\nSubscribe & Save | #buy"}},
+        {"type": "menu_column", "settings": {"heading": "Help", "links": "How It Works | #how\nFAQ | #faq\nShipping | #\nReturns | #"}},
+        {"type": "menu_column", "settings": {"heading": "Company", "links": "Our Story | #\nReviews | #reviews\nContact | #\nIngredients | #"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

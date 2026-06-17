@@ -1,0 +1,47 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "PatchRoll",
+    "theme_version": "1.0.0",
+    "theme_author": "PatchRoll Design System",
+    "theme_documentation_url": "https://patchroll.example.com",
+    "theme_support_url": "https://patchroll.example.com/support"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Defaults to the PatchRoll mark."
+      },
+      {
+        "type": "product",
+        "id": "featured_product",
+        "label": "Default featured product",
+        "info": "Fallback product used by buy buttons when a section has none selected."
+      },
+      {
+        "type": "header",
+        "content": "Promotions"
+      },
+      {
+        "type": "text",
+        "id": "discount_code",
+        "label": "Exit-intent discount code",
+        "default": "GLOW15"
+      },
+      {
+        "type": "range",
+        "id": "discount_percent",
+        "label": "Exit-intent discount %",
+        "min": 5,
+        "max": 50,
+        "step": 5,
+        "unit": "%",
+        "default": 15
+      }
+    ]
+  }
+]

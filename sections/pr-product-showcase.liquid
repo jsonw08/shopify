@@ -1,0 +1,83 @@
+{%- comment -%} Section 8 — Product showcase {%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product | default: settings.featured_product
+  assign images = product.images
+-%}
+<section class="section showcase">
+  <div class="wrap grid">
+    <div class="showcase-main" data-reveal>
+      <div class="stage">
+        {%- if product.featured_image != blank -%}
+          <div class="roll has-image" data-showcase-stage>
+            <img src="{{ product.featured_image | image_url: width: 800 }}" data-showcase-main alt="{{ product.title | escape }}" width="800" height="800">
+          </div>
+        {%- else -%}
+          <div class="roll" aria-label="PatchRoll product"></div>
+        {%- endif -%}
+      </div>
+      <div class="thumbs">
+        {%- if images.size > 0 -%}
+          {%- for image in images limit: 4 -%}
+            <button type="button" class="thumb {% if forloop.first %}active{% endif %}" data-showcase-thumb data-image="{{ image | image_url: width: 800 }}" aria-label="View {{ forloop.index }}" style="background-image:url({{ image | image_url: width: 200 }});background-size:cover;background-position:center"></button>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="thumb active" data-label="Roll"></div>
+          <div class="thumb"></div>
+          <div class="thumb"></div>
+          <div class="thumb"></div>
+        {%- endif -%}
+      </div>
+    </div>
+    <div data-reveal>
+      <span class="eyebrow"><i data-lucide="package"></i> {{ section.settings.eyebrow }}</span>
+      <h2 style="font-size:var(--text-h2);margin-bottom:24px">{{ section.settings.heading }}</h2>
+      <div class="callouts">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'callout' -%}
+            <div class="callout" {{ block.shopify_attributes }}>
+              <span class="n"><i data-lucide="{{ block.settings.icon }}"></i></span>
+              <div><h4>{{ block.settings.title }}</h4><p>{{ block.settings.text }}</p></div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div style="margin-top:30px">
+        {%- render 'pr-buy-button', product: product, label: section.settings.cta_label, class: 'btn btn-primary', icon: 'arrow-right', show_price: true -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product showcase",
+  "settings": [
+    {"type": "product", "id": "product", "label": "Product"},
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Product"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Engineered Down to the Last Millimetre"},
+    {"type": "text", "id": "cta_label", "label": "CTA label", "default": "Add to Cart"}
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "name": "Callout",
+      "settings": [
+        {"type": "text", "id": "icon", "label": "Lucide icon", "default": "layers"},
+        {"type": "text", "id": "title", "label": "Title", "default": "Triple-layer hydrocolloid"},
+        {"type": "textarea", "id": "text", "label": "Text", "default": "Absorbent core, breathable top film, gentle adhesive base."}
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Product showcase",
+      "blocks": [
+        {"type": "callout", "settings": {"icon": "layers", "title": "Triple-layer hydrocolloid", "text": "Absorbent core, breathable top film, gentle adhesive base."}},
+        {"type": "callout", "settings": {"icon": "ruler", "title": "Perforated guide lines", "text": "Tear clean sizes by hand — no scissors required on the go."}},
+        {"type": "callout", "settings": {"icon": "leaf", "title": "Latex- & fragrance-free", "text": "Dermatologist tested and gentle on the most sensitive skin."}}
+      ]
+    }
+  ]
+}
+{% endschema %}

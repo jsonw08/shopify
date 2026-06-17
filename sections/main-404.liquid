@@ -1,0 +1,10 @@
+{%- comment -%} 404 {%- endcomment -%}
+<div class="wrap section" style="text-align:center">
+  <h1>{{ 'general.404.title' | t }}</h1>
+  <p class="lead" style="margin:16px auto 28px;max-width:480px">{{ 'general.404.subtext' | t }}</p>
+  <a href="{{ routes.root_url }}" class="btn btn-primary">Back to PatchRoll</a>
+</div>
+
+{% schema %}
+{"name": "404", "settings": []}
+{% endschema %}

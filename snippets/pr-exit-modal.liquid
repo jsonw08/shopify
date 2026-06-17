@@ -1,0 +1,17 @@
+{%- comment -%}
+  Exit-intent discount modal. Shows once per session (pr-theme.js guards it).
+{%- endcomment -%}
+{%- assign code = settings.discount_code | default: 'GLOW15' -%}
+{%- assign pct = settings.discount_percent | default: 15 -%}
+<div class="modal-scrim" data-exit-modal>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Special offer">
+    <button class="close" data-exit-close aria-label="Close">&times;</button>
+    <div class="gift"><i data-lucide="gift"></i></div>
+    <h3>Wait &mdash; here&rsquo;s {{ pct }}% off</h3>
+    <div class="off">{{ pct }}%</div>
+    <p>Here&rsquo;s {{ pct }}% off your first roll. Use this code at checkout before you go.</p>
+    <div class="code"><i data-lucide="tag"></i> {{ code }}</div>
+    <a class="btn btn-primary btn-block" href="#buy" data-exit-close>Claim My Discount</a>
+    <button class="nope" data-exit-close>No thanks, I&rsquo;ll pay full price</button>
+  </div>
+</div>

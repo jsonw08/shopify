@@ -1,0 +1,102 @@
+{%- comment -%} Section 2 — Hero {%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product | default: settings.featured_product
+  assign rating = section.settings.rating | default: 4.8
+-%}
+<section class="hero" id="buy">
+  <div class="wrap grid">
+    <div data-reveal>
+      <span class="eyebrow"><i data-lucide="sparkles"></i> {{ section.settings.eyebrow }}</span>
+      <h1>{{ section.settings.heading }} <span class="hl">{{ section.settings.heading_highlight }}</span></h1>
+      <p class="lead sub">{{ section.settings.body }}</p>
+      <div class="benefits">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'benefit' -%}
+            <div class="benefit" {{ block.shopify_attributes }}>
+              <span class="ck"><i data-lucide="check"></i></span> {{ block.settings.text }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="hero-cta">
+        {%- render 'pr-buy-button', product: product, label: section.settings.cta_label, class: 'btn btn-primary btn-lg', icon: 'arrow-right' -%}
+        <div class="hero-trust">
+          <div class="stack">
+            <span class="avatar" style="background:var(--pink-200)">M</span>
+            <span class="avatar" style="background:var(--peach-200)">J</span>
+            <span class="avatar" style="background:var(--pink-100)">A</span>
+            <span class="avatar" style="background:var(--green-50)">L</span>
+          </div>
+          <span class="t"><b>{{ section.settings.customer_count }}</b> happy customers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal>
+      <div class="hero-stage">
+        {%- if product.featured_image != blank -%}
+          <div class="roll has-image" role="img" aria-label="{{ product.title | escape }}">
+            <img src="{{ product.featured_image | image_url: width: 700 }}" alt="{{ product.featured_image.alt | escape }}" width="700" height="700">
+          </div>
+        {%- else -%}
+          <div class="roll" role="img" aria-label="A roll of PatchRoll hydrocolloid patches"></div>
+        {%- endif -%}
+        <div class="float float-rating">
+          {%- render 'pr-star-rating', value: rating, size: 16 -%}
+          <div class="score">{{ rating }}</div>
+          <div style="font-size:.74rem;color:var(--text-muted);font-weight:600">{{ section.settings.review_count }} reviews</div>
+        </div>
+        <div class="float float-review">
+          <span class="av">S</span>
+          <div><div class="q">&ldquo;{{ section.settings.mini_review }}&rdquo;</div></div>
+        </div>
+        <div class="float float-ba">
+          <span class="pip before">D1</span>
+          <i data-lucide="arrow-right" class="arrow"></i>
+          <span class="pip after">D3</span>
+          <span class="lab">Before / After</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {"type": "product", "id": "product", "label": "Product"},
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Viral Skincare Essential"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Create Hundreds of Custom Acne Patches From"},
+    {"type": "text", "id": "heading_highlight", "label": "Heading highlight (pink)", "default": "One Roll"},
+    {"type": "textarea", "id": "body", "label": "Body", "default": "One continuous roll of medical-grade hydrocolloid. Cut the exact size each breakout needs — and draw out impurities overnight while skin heals underneath."},
+    {"type": "text", "id": "cta_label", "label": "CTA label", "default": "Get Yours Today"},
+    {"type": "text", "id": "customer_count", "label": "Customer count", "default": "10,000+"},
+    {"type": "header", "content": "Floating cards"},
+    {"type": "text", "id": "rating", "label": "Rating", "default": "4.8"},
+    {"type": "text", "id": "review_count", "label": "Review count", "default": "10,428"},
+    {"type": "text", "id": "mini_review", "label": "Mini review quote", "default": "Flat by morning. I'll never buy pre-cut packs again."}
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {"type": "text", "id": "text", "label": "Text", "default": "Waterproof, all day & night"}
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        {"type": "benefit", "settings": {"text": "Waterproof, all day & night"}},
+        {"type": "benefit", "settings": {"text": "Invisible under makeup"}},
+        {"type": "benefit", "settings": {"text": "Absorbs impurities"}},
+        {"type": "benefit", "settings": {"text": "Custom size for any breakout"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

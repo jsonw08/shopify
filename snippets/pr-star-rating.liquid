@@ -1,0 +1,32 @@
+{%- comment -%}
+  PatchRoll star rating (server-rendered, fractional fill).
+  Usage: {% render 'pr-star-rating', value: 4.8, size: 16 %}
+{%- endcomment -%}
+{%- liquid
+  assign pr_val = value | default: 5.0
+  assign pr_size = size | default: 16
+-%}
+<span class="pr-stars" style="display:inline-flex;gap:2px" role="img" aria-label="{{ pr_val }} out of 5 stars">
+  {%- for i in (1..5) -%}
+    {%- liquid
+      assign fill = pr_val | minus: forloop.index0
+      if fill < 0
+        assign fill = 0
+      endif
+      if fill > 1
+        assign fill = 1
+      endif
+      assign pct = fill | times: 100
+    -%}
+    <span style="position:relative;display:inline-block;width:{{ pr_size }}px;height:{{ pr_size }}px;line-height:0">
+      <svg width="{{ pr_size }}" height="{{ pr_size }}" viewBox="0 0 24 24" style="position:absolute;inset:0">
+        <path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.4l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95z" fill="var(--ink-200)"/>
+      </svg>
+      <span style="position:absolute;inset:0;width:{{ pct }}%;overflow:hidden">
+        <svg width="{{ pr_size }}" height="{{ pr_size }}" viewBox="0 0 24 24">
+          <path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.4l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95z" fill="var(--star)"/>
+        </svg>
+      </span>
+    </span>
+  {%- endfor -%}
+</span>

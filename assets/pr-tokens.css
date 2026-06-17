@@ -1,0 +1,306 @@
+/* ============================================================
+   PatchRoll theme tokens — concatenated from the design system.
+   Source of truth lives in /tokens/*.css. Regenerate if those change.
+   ============================================================ */
+
+/* ===== tokens/fonts.css ===== */
+/* PatchRoll webfonts — loaded from Google Fonts.
+   Hanken Grotesk: clean, friendly grotesque for body + UI.
+   Bricolage Grotesque: modern editorial display for headlines.
+   NOTE: substitution flag — these are Google Fonts stand-ins for a future
+   custom type system. Swap @font-face binaries here when brand fonts arrive. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap');
+
+
+/* ===== tokens/colors.css ===== */
+/* ============================================================
+   PatchRoll — Color Tokens
+   Soft, premium DTC skincare palette: blush whites, accent pink,
+   warm peach, near-black ink. Built as base scales + semantic aliases.
+   ============================================================ */
+:root {
+  /* --- Base: Pink / Rose (the hero accent) --- */
+  --pink-50:  #FFF1F5;
+  --pink-100: #FFE3EA;
+  --pink-200: #FBCEDA;
+  --pink-300: #F7B8C9; /* brand accent pink */
+  --pink-400: #F092AB;
+  --pink-500: #E56A8B;
+  --pink-600: #C9486B; /* accessible pink for text/links on light */
+  --pink-700: #A3324F;
+
+  /* --- Base: Peach (warm secondary) --- */
+  --peach-50:  #FFF4EE;
+  --peach-100: #FFE7DA;
+  --peach-200: #FFD9C7; /* brand secondary peach */
+  --peach-300: #FFC4A8;
+  --peach-400: #FBA77F;
+  --peach-500: #F08756;
+
+  /* --- Base: Ink / Neutral (warm-tinted grays) --- */
+  --ink-900: #1F1F1F; /* primary text */
+  --ink-700: #3A3A3A;
+  --ink-500: #6B6B6B; /* muted text */
+  --ink-400: #8A8A8A;
+  --ink-300: #B4ADAB;
+  --ink-200: #E3DCDA;
+  --ink-100: #EFE9E7;
+
+  /* --- Base: Surface neutrals --- */
+  --blush:  #FFF8F8; /* page background */
+  --cream:  #FFFDFC;
+  --white:  #FFFFFF;
+
+  /* --- Base: Support / semantic hues --- */
+  --green-500: #4CA37A; /* success / checkmarks */
+  --green-50:  #E7F4EE;
+  --amber-400: #F5A623; /* star ratings */
+  --red-500:   #E05A5A; /* errors / "cons" */
+  --red-50:    #FCEDED;
+
+  /* ============================================================
+     SEMANTIC ALIASES — reference these in components & layouts
+     ============================================================ */
+  /* Surfaces */
+  --surface-page:    var(--blush);
+  --surface-card:    var(--white);
+  --surface-raised:  var(--cream);
+  --surface-pink:    var(--pink-50);
+  --surface-peach:   var(--peach-50);
+  --surface-ink:     var(--ink-900);
+
+  /* Text */
+  --text-strong:  var(--ink-900);
+  --text-body:    var(--ink-700);
+  --text-muted:   var(--ink-500);
+  --text-ondark:  var(--white);
+  --text-onaccent:var(--ink-900);
+  --text-link:    var(--pink-600);
+
+  /* Accents */
+  --accent:        var(--pink-300);
+  --accent-strong: var(--pink-500);
+  --accent-deep:   var(--pink-600);
+  --secondary:     var(--peach-200);
+  --secondary-strong: var(--peach-400);
+
+  /* Lines & borders */
+  --border-soft:   var(--ink-100);
+  --border-strong: var(--ink-200);
+  --border-accent: var(--pink-200);
+
+  /* Status */
+  --positive: var(--green-500);
+  --negative: var(--red-500);
+  --star:     var(--amber-400);
+
+  /* Gradients */
+  --grad-blush:  linear-gradient(160deg, var(--pink-50) 0%, var(--peach-50) 100%);
+  --grad-accent: linear-gradient(135deg, var(--pink-300) 0%, var(--peach-200) 100%);
+  --grad-hero:   linear-gradient(180deg, #FFFFFF 0%, var(--blush) 60%, var(--pink-50) 100%);
+}
+
+
+/* ===== tokens/typography.css ===== */
+/* ============================================================
+   PatchRoll — Typography Tokens
+   Display: Bricolage Grotesque (editorial, modern, bold)
+   Text/UI: Hanken Grotesk (clean, friendly, readable)
+   ============================================================ */
+:root {
+  /* Families */
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Weights */
+  --fw-regular:  400; /* @kind font */
+  --fw-medium:   500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold:     700; /* @kind font */
+  --fw-extra:    800; /* @kind font */
+
+  /* Fluid type scale (mobile-first; clamps to desktop) */
+  --text-display: clamp(2.75rem, calc(1.6rem + 5.6vw), 5rem);   /* hero headline */
+  --text-h1:      clamp(2.25rem, calc(1.5rem + 3.6vw), 3.5rem);
+  --text-h2:      clamp(1.75rem, calc(1.25rem + 2.4vw), 2.6rem);
+  --text-h3:      clamp(1.35rem, calc(1.05rem + 1.4vw), 1.85rem);
+  --text-h4:      clamp(1.15rem, calc(1rem + 0.7vw), 1.4rem);
+  --text-lead:    clamp(1.1rem, calc(1rem + 0.5vw), 1.3rem);    /* intro paragraph */
+  --text-body:    1rem;      /* 16px base */
+  --text-sm:      0.9375rem; /* 15px */
+  --text-xs:      0.8125rem; /* 13px */
+  --text-eyebrow: 0.78rem;   /* badges / overlines */
+
+  /* Line heights */
+  --lh-tight:   1.04; /* @kind other */
+  --lh-snug:    1.18; /* @kind other */
+  --lh-normal:  1.5; /* @kind other */
+  --lh-relaxed: 1.65; /* @kind other */
+
+  /* Letter spacing */
+  --ls-tight:   -0.03em; /* @kind other */
+  --ls-snug:    -0.015em; /* @kind other */
+  --ls-normal:  0; /* @kind other */
+  --ls-wide:    0.02em; /* @kind other */
+  --ls-eyebrow: 0.14em; /* @kind other */
+}
+
+
+/* ===== tokens/spacing.css ===== */
+/* ============================================================
+   PatchRoll — Spacing & Layout Tokens
+   8pt-based scale with a few half-steps for fine control.
+   ============================================================ */
+:root {
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Section rhythm */
+  --section-y:    clamp(56px, 8vw, 120px); /* @kind spacing */
+  --gutter:       clamp(20px, 5vw, 40px); /* @kind spacing */
+  --content-max:  1200px;                  /* max content width */
+  --prose-max:    640px;                   /* readable text column */
+}
+
+
+/* ===== tokens/effects.css ===== */
+/* ============================================================
+   PatchRoll — Effects: radii, shadows, blur, motion
+   Signature: large soft corners (24px) + diffuse warm shadows.
+   ============================================================ */
+:root {
+  /* Corner radii — generous & rounded is the brand signature */
+  --radius-xs:   8px;
+  --radius-sm:   12px;
+  --radius-md:   16px;
+  --radius-lg:   24px;  /* default card radius */
+  --radius-xl:   32px;
+  --radius-2xl:  40px;
+  --radius-pill: 999px;
+
+  /* Shadows — soft, low-contrast, slightly warm */
+  --shadow-xs: 0 1px 2px rgba(31, 31, 31, 0.05);
+  --shadow-sm: 0 2px 10px rgba(31, 31, 31, 0.05);
+  --shadow-md: 0 10px 30px rgba(31, 31, 31, 0.07);
+  --shadow-lg: 0 24px 60px rgba(31, 31, 31, 0.09);
+  --shadow-xl: 0 40px 90px rgba(31, 31, 31, 0.12);
+  /* Pink-tinted glow for accent surfaces / floating cards */
+  --shadow-pink: 0 18px 50px rgba(229, 106, 139, 0.22);
+  --shadow-peach: 0 18px 50px rgba(240, 135, 86, 0.18);
+  /* Inset ring used on inputs / soft cards */
+  --ring-soft: inset 0 0 0 1px rgba(31, 31, 31, 0.06); /* @kind shadow */
+
+  /* Blur */
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 28px;
+
+  /* Motion — gentle, premium easing. No harsh bounces. */
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* @kind other */
+  --dur-fast:   140ms; /* @kind other */
+  --dur-base:   240ms; /* @kind other */
+  --dur-slow:   420ms; /* @kind other */
+  --dur-reveal: 680ms; /* @kind other */
+}
+
+
+/* ===== tokens/base.css ===== */
+/* ============================================================
+   PatchRoll — Base / Reset
+   Minimal, opinionated resets + shared keyframes + helpers.
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--lh-normal);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+a { color: inherit; text-decoration: none; }
+
+img, svg, video { display: block; max-width: 100%; }
+
+button { font-family: inherit; cursor: pointer; }
+
+::selection { background: var(--pink-200); color: var(--ink-900); }
+
+/* --- Shared keyframes --- */
+@keyframes pr-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pr-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pr-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes pr-pop {
+  0%   { opacity: 0; transform: scale(0.85); }
+  60%  { opacity: 1; transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes pr-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* --- Scroll-reveal helper (opt-in via data attr + IntersectionObserver) --- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-reveal) var(--ease-out),
+              transform var(--dur-reveal) var(--ease-out);
+}
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* --- Utility: visually hidden --- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+

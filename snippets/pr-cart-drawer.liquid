@@ -1,0 +1,30 @@
+{%- comment -%}
+  PatchRoll cart drawer. Server-renders the current cart; pr-theme.js
+  re-renders <div data-cart-body> from /cart.js after AJAX changes.
+{%- endcomment -%}
+<div class="aside-overlay" data-cart-overlay aria-hidden="true"></div>
+<aside class="aside" data-cart-drawer role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}">
+  <header>
+    <h3>{{ 'cart.general.title' | t }}</h3>
+    <button class="aside-close" data-cart-close aria-label="Close cart">&times;</button>
+  </header>
+
+  <div class="aside-body" data-cart-body>
+    {%- render 'pr-cart-items', cart: cart -%}
+  </div>
+
+  <div class="aside-foot" data-cart-foot {% if cart.item_count == 0 %}hidden{% endif %}>
+    <div class="cart-totals">
+      <span class="label">{{ 'cart.general.subtotal' | t }}</span>
+      <span class="amount" data-cart-subtotal>{{ cart.total_price | money }}</span>
+    </div>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="btn btn-primary btn-block">
+        {{ 'cart.general.checkout' | t }}
+      </button>
+    </form>
+    <p style="text-align:center;font-size:.8rem;color:var(--text-muted);margin-top:12px">
+      Free shipping &amp; 30-day money-back guarantee
+    </p>
+  </div>
+</aside>

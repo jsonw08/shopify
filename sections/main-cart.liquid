@@ -1,0 +1,41 @@
+{%- comment -%} Cart page (drawer is primary; this is the full-page fallback) {%- endcomment -%}
+<div class="wrap section">
+  <h1 style="margin-bottom:24px">{{ 'cart.general.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p class="lead">{{ 'cart.general.empty' | t }}</p>
+    <a href="{{ routes.root_url }}" class="btn btn-primary" style="margin-top:20px">{{ 'cart.general.keep_shopping' | t }}</a>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" style="max-width:720px">
+      {%- for item in cart.items -%}
+        <div class="cart-line" style="border-color:var(--border-soft)">
+          <div class="media">
+            {%- if item.image -%}<img src="{{ item.image | image_url: width: 152 }}" alt="{{ item.product.title | escape }}" width="76" height="76">{%- endif -%}
+          </div>
+          <div class="meta">
+            <a href="{{ item.url }}" class="title">{{ item.product.title }}</a>
+            {%- unless item.variant.title contains 'Default' -%}<div class="opt">{{ item.variant.title }}</div>{%- endunless -%}
+            <div style="margin-top:6px;font-weight:700">{{ item.final_line_price | money }}</div>
+            <label class="opt" style="display:block;margin-top:8px">Qty
+              <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:64px;margin-left:6px;border-radius:var(--radius-pill);border:1.5px solid var(--ink-200);padding:6px 10px">
+            </label>
+          </div>
+        </div>
+      {%- endfor -%}
+      <div class="cart-totals" style="margin-top:24px">
+        <span class="label">{{ 'cart.general.subtotal' | t }}</span>
+        <span class="amount">{{ cart.total_price | money }}</span>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:16px">
+        <button type="submit" name="update" class="btn btn-outline">Update</button>
+        <button type="submit" name="checkout" class="btn btn-primary">{{ 'cart.general.checkout' | t }}</button>
+      </div>
+    </form>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

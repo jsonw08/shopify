@@ -1,0 +1,59 @@
+{%- comment -%}
+  PatchRoll add-to-cart button.
+  Params: product, label, class, show_price (bool), icon (lucide name), compact (bool — suppresses variant swatches)
+{%- endcomment -%}
+{%- liquid
+  assign p = product | default: settings.featured_product
+  assign btn_class = class | default: 'btn btn-primary'
+  assign btn_label = label | default: 'Add to Cart'
+-%}
+{%- if p != blank and p.available -%}
+  {%- assign v = p.selected_or_first_available_variant -%}
+  {%- form 'product', p, class: 'pr-product-form' -%}
+    <input type="hidden" name="id" value="{{ v.id }}" data-variant-id>
+    <input type="hidden" name="quantity" value="1">
+
+    {%- unless p.has_only_default_variant or compact -%}
+      {%- for option in p.options_with_values -%}
+        <div class="pr-option">
+          <label class="pr-option-label">
+            {{ option.name }}
+            <span class="pr-option-selected" data-option-selected="{{ forloop.index0 }}">{{ option.selected_value }}</span>
+          </label>
+          <div class="pr-option-values">
+            {%- for value in option.values -%}
+              <button type="button"
+                class="pr-swatch{% if option.selected_value == value %} active{% endif %}"
+                data-option-index="{{ forloop.parentloop.index0 }}"
+                data-option-value="{{ value | escape }}">
+                {{ value }}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+      <script type="application/json" data-product-variants>{{ p.variants | json }}</script>
+    {%- endunless -%}
+
+    <button
+      type="submit"
+      name="add"
+      class="{{ btn_class }}"
+      {% unless v.available %}disabled{% endunless %}
+      data-add-btn>
+      {%- if v.available -%}
+        {{ btn_label }}
+        {%- if show_price -%} &mdash; <span data-pr-price>{{ v.price | money }}</span>{%- endif -%}
+        {%- if icon != blank %} <i data-lucide="{{ icon }}"></i>{%- endif -%}
+      {%- else -%}
+        {{ 'products.product.sold_out' | t }}
+      {%- endif -%}
+    </button>
+  {%- endform -%}
+{%- elsif p != blank -%}
+  <button class="{{ btn_class }}" disabled>{{ 'products.product.sold_out' | t }}</button>
+{%- else -%}
+  <a class="{{ btn_class }}" href="#buy">
+    {{ btn_label }}{%- if icon != blank %} <i data-lucide="{{ icon }}"></i>{%- endif -%}
+  </a>
+{%- endif -%}

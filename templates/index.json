@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "hero": {"type": "pr-hero"},
+    "social_proof": {"type": "pr-social-proof"},
+    "problem_solution": {"type": "pr-problem-solution"},
+    "before_after": {"type": "pr-before-after"},
+    "how_it_works": {"type": "pr-how-it-works"},
+    "benefits_grid": {"type": "pr-benefits-grid"},
+    "product_showcase": {"type": "pr-product-showcase"},
+    "comparison": {"type": "pr-comparison"},
+    "reviews": {"type": "pr-reviews"},
+    "faq": {"type": "pr-faq"},
+    "guarantee": {"type": "pr-guarantee"},
+    "final_cta": {"type": "pr-final-cta"},
+    "sticky_cart": {"type": "pr-sticky-cart"}
+  },
+  "order": [
+    "hero",
+    "social_proof",
+    "problem_solution",
+    "before_after",
+    "how_it_works",
+    "benefits_grid",
+    "product_showcase",
+    "comparison",
+    "reviews",
+    "faq",
+    "guarantee",
+    "final_cta",
+    "sticky_cart"
+  ]
+}

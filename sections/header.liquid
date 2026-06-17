@@ -1,0 +1,65 @@
+{%- comment -%} Site header / sticky nav {%- endcomment -%}
+<header class="nav">
+  <div class="wrap inner">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 68 }}" alt="{{ shop.name }}" width="34" height="34">
+      {%- else -%}
+        <img src="{{ 'mark.svg' | asset_url }}" alt="" width="34" height="34">
+      {%- endif -%}
+      <span class="word">Patch<b>Roll</b></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link' -%}
+          <a href="{{ block.settings.url }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+    <div class="nav-cart">
+      <a class="btn btn-dark" href="#buy" style="padding:12px 22px;font-size:.95rem">{{ section.settings.cta_label | default: 'Get Yours' }}</a>
+      <button class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu"></i>
+      </button>
+      <button class="cart-btn" data-cart-open aria-label="Open cart">
+        <i data-lucide="shopping-bag"></i>
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {"type": "image_picker", "id": "logo", "label": "Logo", "info": "Defaults to the PatchRoll mark."},
+    {"type": "text", "id": "cta_label", "label": "Nav button label", "default": "Get Yours"}
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Nav link",
+      "settings": [
+        {"type": "text", "id": "label", "label": "Label", "default": "How It Works"},
+        {"type": "url", "id": "url", "label": "Link"}
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Header",
+      "blocks": [
+        {"type": "link", "settings": {"label": "How It Works"}},
+        {"type": "link", "settings": {"label": "Results"}},
+        {"type": "link", "settings": {"label": "Benefits"}},
+        {"type": "link", "settings": {"label": "Reviews"}},
+        {"type": "link", "settings": {"label": "FAQ"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

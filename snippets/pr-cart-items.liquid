@@ -1,0 +1,33 @@
+{%- comment -%}
+  Cart line items markup. Rendered server-side initially and re-rendered
+  client-side (pr-theme.js builds the same structure from /cart.js).
+{%- endcomment -%}
+{%- if cart.item_count == 0 -%}
+  <div class="cart-empty">
+    <p style="margin-bottom:18px">{{ 'cart.general.empty' | t }}</p>
+    <button class="btn btn-outline" data-cart-close>{{ 'cart.general.keep_shopping' | t }}</button>
+  </div>
+{%- else -%}
+  {%- for item in cart.items -%}
+    <div class="cart-line" data-line-key="{{ item.key }}">
+      <div class="media">
+        {%- if item.image -%}
+          <img src="{{ item.image | image_url: width: 152 }}" alt="{{ item.product.title | escape }}" width="76" height="76" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div class="meta">
+        <a href="{{ item.url }}" class="title">{{ item.product.title }}</a>
+        {%- unless item.variant.title contains 'Default' -%}
+          <div class="opt">{{ item.variant.title }}</div>
+        {%- endunless -%}
+        <div style="margin-top:6px;font-weight:700;color:var(--ink-900)">{{ item.final_line_price | money }}</div>
+        <div class="qty">
+          <button data-qty-down aria-label="Decrease quantity" {% if item.quantity <= 1 %}disabled{% endif %}>&minus;</button>
+          <span data-qty>{{ item.quantity }}</span>
+          <button data-qty-up aria-label="Increase quantity">+</button>
+        </div>
+        <button class="remove" data-line-remove>{{ 'cart.general.remove' | t }}</button>
+      </div>
+    </div>
+  {%- endfor -%}
+{%- endif -%}

@@ -1,0 +1,28 @@
+{%- comment -%} Mobile sticky add-to-cart bar {%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product | default: settings.featured_product
+  assign v = product.selected_or_first_available_variant
+-%}
+<div class="sticky-cart" data-sticky-cart>
+  <div class="info">
+    <div class="name">{{ section.settings.title | default: product.title | default: 'PatchRoll — The Roll' }}</div>
+    <div class="price">
+      {%- if v.compare_at_price > v.price -%}<s>{{ v.compare_at_price | money }}</s> {% endif -%}
+      {%- if v != blank -%}{{ v.price | money }}{% else %}{{ section.settings.fallback_price }}{% endif -%} · Free shipping
+    </div>
+  </div>
+  {%- render 'pr-buy-button', product: product, label: section.settings.cta_label, class: 'btn btn-primary', compact: true -%}
+</div>
+
+{% schema %}
+{
+  "name": "Sticky cart (mobile)",
+  "settings": [
+    {"type": "product", "id": "product", "label": "Product"},
+    {"type": "text", "id": "title", "label": "Title override"},
+    {"type": "text", "id": "cta_label", "label": "CTA label", "default": "Add to Cart"},
+    {"type": "text", "id": "fallback_price", "label": "Fallback price (no product)", "default": "$18"}
+  ],
+  "presets": [{"name": "Sticky cart (mobile)"}]
+}
+{% endschema %}

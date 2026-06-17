@@ -1,0 +1,50 @@
+{%- comment -%} Section 12 — Guarantee {%- endcomment -%}
+<section class="section">
+  <div class="wrap">
+    <div class="guarantee" data-reveal>
+      <div class="seal"><span class="d">{{ section.settings.days }}</span><span class="u">Day</span></div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="lead" style="color:rgba(255,255,255,.78);max-width:520px;margin-inline:auto">{{ section.settings.body }}</p>
+      <div class="g-trust">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust' -%}
+            <div class="gt" {{ block.shopify_attributes }}><i data-lucide="{{ block.settings.icon }}"></i> {{ block.settings.label }}</div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Guarantee",
+  "settings": [
+    {"type": "text", "id": "days", "label": "Days", "default": "30"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Love Your Skin or Your Money Back"},
+    {"type": "textarea", "id": "body", "label": "Body", "default": "Try PatchRoll risk-free for 30 days. If it's not for you, we'll refund every cent — no questions asked."}
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust badge",
+      "settings": [
+        {"type": "text", "id": "icon", "label": "Lucide icon", "default": "rotate-ccw"},
+        {"type": "text", "id": "label", "label": "Label", "default": "30-Day Returns"}
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Guarantee",
+      "blocks": [
+        {"type": "trust", "settings": {"icon": "rotate-ccw", "label": "30-Day Returns"}},
+        {"type": "trust", "settings": {"icon": "lock", "label": "Secure Checkout"}},
+        {"type": "trust", "settings": {"icon": "truck", "label": "Fast Shipping"}},
+        {"type": "trust", "settings": {"icon": "messages-square", "label": "Friendly Support"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

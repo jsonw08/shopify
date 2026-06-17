@@ -23,7 +23,7 @@ npm install -g @shopify/cli@latest
 shopify theme dev --store gyx8dd-62.myshopify.com
 
 # 3. When you're happy, push it as a new unpublished theme
-shopify theme push --unpublished --theme "PatchRoll"
+shopify theme push --unpublished --theme "main"
 #    …or push to an existing theme by id
 shopify theme push --theme 123456789
 ```

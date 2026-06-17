@@ -1,0 +1,54 @@
+{%- comment -%} Section 3 — Social proof {%- endcomment -%}
+<section class="section" style="background:#fff">
+  <div class="wrap">
+    <div class="proof-stats" data-reveal>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <div class="stat" {{ block.shopify_attributes }}>
+            <div class="n">{{ block.settings.number }}</div>
+            <div class="l">{{ block.settings.label }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="section-head" style="margin-top:56px;margin-bottom:24px" data-reveal>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="press" data-reveal>
+      {%- assign names = section.settings.press | split: ',' -%}
+      {%- for name in names -%}<span>{{ name | strip }}</span>{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social proof",
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Why Everyone Is Switching to Custom Hydrocolloid Patches"},
+    {"type": "text", "id": "press", "label": "Press logos (comma separated)", "default": "GLOWLINE, BEAUTÉ, The Edit, SKIN&CO, RADIANCE"}
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {"type": "text", "id": "number", "label": "Number", "default": "4.8★"},
+        {"type": "text", "id": "label", "label": "Label", "default": "Average rating"}
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Social proof",
+      "blocks": [
+        {"type": "stat", "settings": {"number": "4.8★", "label": "Average rating"}},
+        {"type": "stat", "settings": {"number": "10,000+", "label": "5-star reviews"}},
+        {"type": "stat", "settings": {"number": "1 Roll", "label": "= hundreds of patches"}},
+        {"type": "stat", "settings": {"number": "100%", "label": "Hydrocolloid"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

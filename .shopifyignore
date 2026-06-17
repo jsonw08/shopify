@@ -1,0 +1,7 @@
+# Shopify CLI ignore — keep local-only files out of theme pushes
+.git
+.gitignore
+README.md
+node_modules
+*.md
+.DS_Store

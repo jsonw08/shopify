@@ -1,0 +1,13 @@
+{%- comment -%}
+  Comparison cell. Params: kind (yes|no|mid|value), value, accent (bool)
+{%- endcomment -%}
+{%- case kind -%}
+  {%- when 'yes' -%}
+    <span class="yes"><i data-lucide="check"></i></span>
+  {%- when 'no' -%}
+    <span class="no"><i data-lucide="x"></i></span>
+  {%- when 'mid' -%}
+    <span class="no"><i data-lucide="minus"></i></span>
+  {%- else -%}
+    <span class="val"{% unless accent %} style="color:var(--ink-400)"{% endunless %}>{{ value }}</span>
+{%- endcase -%}

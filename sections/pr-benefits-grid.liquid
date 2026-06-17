@@ -1,0 +1,55 @@
+{%- comment -%} Section 7 — Benefits grid {%- endcomment -%}
+<section class="section" id="benefits" style="background:#fff">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow"><i data-lucide="heart"></i> {{ section.settings.eyebrow }}</span>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="bgrid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'benefit' -%}
+          <div class="card bcard" data-reveal {{ block.shopify_attributes }}>
+            <div class="icon-badge {% cycle 'icon-pink', 'icon-peach' %}"><i data-lucide="{{ block.settings.icon }}"></i></div>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits grid",
+  "settings": [
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why You'll Love It"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Premium Care, On Your Terms"}
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {"type": "text", "id": "icon", "label": "Lucide icon", "default": "droplets"},
+        {"type": "text", "id": "title", "label": "Title", "default": "Hydrocolloid Technology"},
+        {"type": "textarea", "id": "text", "label": "Text", "default": "Medical-grade gel that absorbs fluid and impurities while sealing in moisture."}
+      ]
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [
+    {
+      "name": "Benefits grid",
+      "blocks": [
+        {"type": "benefit", "settings": {"icon": "droplets", "title": "Hydrocolloid Technology", "text": "Medical-grade gel that absorbs fluid and impurities while sealing in moisture."}},
+        {"type": "benefit", "settings": {"icon": "shield", "title": "Waterproof Protection", "text": "Showers, sweat, sleep — a secure seal that stays put for up to 8 hours."}},
+        {"type": "benefit", "settings": {"icon": "scissors", "title": "Custom Sizing", "text": "Cut any shape from the roll so every spot gets a perfect, discreet fit."}},
+        {"type": "benefit", "settings": {"icon": "feather", "title": "Comfortable Wear", "text": "Ultra-thin and flexible — you'll forget it's even on your skin."}},
+        {"type": "benefit", "settings": {"icon": "moon", "title": "Overnight Absorption", "text": "Works while you sleep to flatten and calm blemishes by morning."}},
+        {"type": "benefit", "settings": {"icon": "plane", "title": "Travel Friendly", "text": "One slim roll replaces a drawer of packs — toss it in any bag."}}
+      ]
+    }
+  ]
+}
+{% endschema %}

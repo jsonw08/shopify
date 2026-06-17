@@ -1,0 +1,56 @@
+{%- comment -%} Section 1 — Announcement bar (marquee) {%- endcomment -%}
+<div class="announce" aria-label="Store announcements">
+  <div class="track">
+    {%- liquid
+      assign rounds = 2
+    -%}
+    {%- for r in (1..rounds) -%}
+      {%- for block in section.blocks -%}
+        <span class="item" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}<i data-lucide="{{ block.settings.icon }}"></i>{%- endif -%}
+          {{ block.settings.text }}
+          <span class="dot" style="margin-left:18px"></span>
+        </span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free Shipping Today"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Lucide icon name",
+          "info": "e.g. truck, rotate-ccw, stethoscope",
+          "default": "truck"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        {"type": "message", "settings": {"text": "Free Shipping Today", "icon": "truck"}},
+        {"type": "message", "settings": {"text": "30-Day Money-Back Guarantee", "icon": "rotate-ccw"}},
+        {"type": "message", "settings": {"text": "Dermatologist Recommended", "icon": "stethoscope"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

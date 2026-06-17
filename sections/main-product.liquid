@@ -1,0 +1,117 @@
+{%- comment -%} Product page main section {%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<div class="wrap section">
+  <a href="{{ routes.root_url }}" class="eyebrow" style="display:inline-block;margin-bottom:24px">&larr; Back</a>
+  <div class="prod-grid" style="display:grid;gap:48px;align-items:start">
+
+    <!-- Product media -->
+    <div>
+      <div class="stage" style="background:var(--grad-blush);border-radius:var(--radius-2xl);padding:12%;box-shadow:var(--shadow-md)">
+        {%- if product.featured_image != blank -%}
+          <div class="roll has-image">
+            <img src="{{ product.featured_image | image_url: width: 800 }}"
+                 data-showcase-main
+                 alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                 width="800" height="800">
+          </div>
+        {%- else -%}
+          <div class="roll" aria-label="{{ product.title | escape }}"></div>
+        {%- endif -%}
+      </div>
+      {%- if product.images.size > 1 -%}
+        <div class="thumbs" style="margin-top:16px">
+          {%- for image in product.images limit: 4 -%}
+            <button type="button"
+              class="thumb {% if forloop.first %}active{% endif %}"
+              data-showcase-thumb
+              data-image="{{ image | image_url: width: 800 }}"
+              style="background-image:url({{ image | image_url: width: 200 }});background-size:cover;background-position:center"
+              aria-label="View image {{ forloop.index }}">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Product info + form -->
+    <div>
+      <h1 style="margin-bottom:10px">{{ product.title }}</h1>
+      {%- render 'pr-star-rating', value: 4.8, size: 18 -%}
+
+      <div class="pr-price" style="display:flex;align-items:baseline;gap:12px;margin:18px 0 6px">
+        {%- if v.compare_at_price > v.price -%}
+          <s style="font-family:var(--font-display);font-size:1.3rem;color:var(--text-muted);font-weight:400">{{ v.compare_at_price | money }}</s>
+        {%- endif -%}
+        <span style="font-family:var(--font-display);font-weight:700;font-size:1.9rem;color:var(--ink-900)" data-pr-price>{{ v.price | money }}</span>
+        {%- if v.compare_at_price > v.price -%}
+          <span class="urgency" style="font-size:.78rem;padding:6px 12px">
+            <span class="pulse"></span> {{ v.compare_at_price | minus: v.price | money }} off
+          </span>
+        {%- endif -%}
+      </div>
+
+      <div class="lead" style="margin:20px 0 28px;color:var(--text-muted);line-height:var(--lh-relaxed)">{{ product.description }}</div>
+
+      {%- form 'product', product, class: 'pr-product-form' -%}
+        <input type="hidden" name="id" value="{{ v.id }}" data-variant-id>
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div class="pr-option">
+              <label class="pr-option-label">
+                {{ option.name }}
+                <span class="pr-option-selected" data-option-selected="{{ forloop.index0 }}">{{ option.selected_value }}</span>
+              </label>
+              <div class="pr-option-values">
+                {%- for value in option.values -%}
+                  {%- assign opt_idx = forloop.parentloop.index0 -%}
+                  {%- assign is_avail = false -%}
+                  {%- for variant in product.variants -%}
+                    {%- if variant.available -%}
+                      {%- if opt_idx == 0 and variant.option1 == value -%}{%- assign is_avail = true -%}{%- endif -%}
+                      {%- if opt_idx == 1 and variant.option2 == value -%}{%- assign is_avail = true -%}{%- endif -%}
+                      {%- if opt_idx == 2 and variant.option3 == value -%}{%- assign is_avail = true -%}{%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <button type="button"
+                    class="pr-swatch{% if option.selected_value == value %} active{% endif %}{% unless is_avail %} unavailable{% endunless %}"
+                    data-option-index="{{ opt_idx }}"
+                    data-option-value="{{ value | escape }}"
+                    {% unless is_avail %}aria-disabled="true"{% endunless %}>
+                    {{ value }}
+                  </button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+          <script type="application/json" data-product-variants>{{ product.variants | json }}</script>
+        {%- endunless -%}
+
+        <div class="pr-buy-row">
+          <div class="pr-qty">
+            <button type="button" class="pr-qty-btn" data-pr-qty-down aria-label="Decrease">−</button>
+            <input type="number" name="quantity" value="1" min="1" class="pr-qty-input" aria-label="Quantity">
+            <button type="button" class="pr-qty-btn" data-pr-qty-up aria-label="Increase">+</button>
+          </div>
+          <button type="submit" name="add" class="btn btn-primary btn-lg" {% unless v.available %}disabled{% endunless %} data-add-btn>
+            {%- if v.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </button>
+        </div>
+
+        <div class="pr-buy-trust">
+          <span><i data-lucide="truck"></i> Free shipping</span>
+          <span><i data-lucide="rotate-ccw"></i> 30-day returns</span>
+          <span><i data-lucide="lock"></i> Secure checkout</span>
+        </div>
+      {%- endform -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": []
+}
+{% endschema %}
